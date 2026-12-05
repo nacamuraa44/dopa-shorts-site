@@ -1,51 +1,155 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>dopa-shorts</title>
-<meta name="description" content="dopa-shorts sends short videos produced by the dopa-shorts project to its own TikTok accounts as drafts.">
+<meta name="description" content="dopa-shorts sends the short videos we make to TikTok as drafts. The account owner posts them from the TikTok app.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="dopa-shorts">
+<meta property="og:description" content="dopa-shorts sends the short videos we make to TikTok as drafts.">
+<meta property="og:url" content="https://nacamuraa44.github.io/dopa-shorts-site/">
+<meta property="og:image" content="https://nacamuraa44.github.io/dopa-shorts-site/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3eee4">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700&display=swap">
 <link rel="stylesheet" href="style.css">
+<script>(function(){var l;try{l=localStorage.getItem("lang")}catch(e){}if(l!=="en"&&l!=="ja"){l=/^ja/i.test(navigator.language||"")?"ja":"en"}document.documentElement.setAttribute("data-lang",l);document.documentElement.lang=l})();</script>
+<script src="site.js" defer></script>
 </head>
 <body>
-<header>
-  <a class="name" href="./">dopa-shorts</a>
-  <nav>
-    <a href="./">Home</a>
-    <a href="terms.html">Terms of Service</a>
-    <a href="privacy.html">Privacy Policy</a>
-  </nav>
+<a class="skip" href="#main"><span class="en">Skip to content</span><span class="ja">本文へ</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./">dopa-shorts</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#flow"><span class="en">How it works</span><span class="ja">しくみ</span></a>
+      <a href="#data"><span class="en">Data</span><span class="ja">受け取る情報</span></a>
+      <a href="terms.html"><span class="en">Terms</span><span class="ja">利用規約</span></a>
+      <a href="privacy.html"><span class="en">Privacy</span><span class="ja">プライバシー</span></a>
+      <span class="lang" role="group" aria-label="Language">
+        <button type="button" data-set="en">EN</button> /
+        <button type="button" data-set="ja">日本語</button>
+      </span>
+    </nav>
+  </div>
 </header>
-<main>
-  <h1>dopa-shorts</h1>
-  <p>dopa-shorts is a small publishing tool used by the dopa-shorts project, which makes short vertical videos
-    (kanji quizzes, map trivia and similar educational shorts) for its own channels on TikTok, YouTube and Instagram.</p>
 
-  <h2>How it works with TikTok</h2>
-  <ol>
-    <li>The owner of a channel connects the channel's TikTok account to dopa-shorts with TikTok Login Kit
-      and grants the <code>video.upload</code> permission.</li>
-    <li>When a finished video has been reviewed and approved by the project's members, dopa-shorts uploads it
-      to that TikTok account's inbox as a draft, using the TikTok Content Posting API.</li>
-    <li>The account owner opens the notification in the TikTok app, edits the caption and settings if needed,
-      and decides whether to post it. dopa-shorts never publishes a video by itself.</li>
-  </ol>
-  <p>The accounts that connect to dopa-shorts are the channels run by the dopa-shorts project.
-    dopa-shorts does not read viewers' data or other users' content.</p>
+<main id="main">
+  <div class="wrap intro">
+    <div>
+      <h1>dopa-shorts</h1>
+      <p class="big en">dopa-shorts sends the short videos we make to TikTok as drafts.</p>
+      <p class="big ja">私たちが作ったショート動画を、TikTok に下書きとして送る道具です。</p>
+      <p class="en">Each video arrives in the TikTok app's inbox. The account owner writes the caption, chooses who can see it, and posts it.
+        dopa-shorts does not publish anything by itself.</p>
+      <p class="ja">送った動画は、TikTok アプリの受信箱に届きます。説明文と公開範囲を決めて投稿するのは、アカウントの持ち主です。
+        dopa-shorts が自分で公開することはありません。</p>
+      <p class="en">Two channels use it today: 読めんて！ (Yomente), a quiz on hard-to-read kanji, and 県聞録 (Kenbunroku), facts about Japan shown on a map.</p>
+      <p class="ja">いま使っているのは、難読漢字のクイズ「読めんて！」と、地図で見る雑学「県聞録」の 2 チャンネルです。</p>
+    </div>
+    <figure class="frames">
+      <img src="img/frame-question.jpg" width="540" height="960" alt="A kanji quiz frame: the word 山茶花 with a countdown">
+      <img src="img/frame-answer.jpg" width="540" height="960" alt="The answer frame: 山茶花 is read さざんか">
+      <figcaption>
+        <span class="en">Frames from a kanji quiz made with dopa-shorts: the question, then the answer (山茶花 is read <i>sazanka</i>).</span>
+        <span class="ja">dopa-shorts で作った漢字クイズの動画から。左が問題、右が答え（山茶花＝さざんか）。</span>
+      </figcaption>
+    </figure>
+  </div>
 
-  <h2>Contact</h2>
-  <p>Questions and requests (including data deletion): <a href="mailto:akkyeeeee@gmail.com">akkyeeeee@gmail.com</a></p>
+  <section class="part" id="flow">
+    <div class="wrap">
+      <h2><span class="en">From a finished video to TikTok</span><span class="ja">動画が TikTok に届くまで</span></h2>
+      <ol class="flow">
+        <li>
+          <h3><span class="en">Make the video</span><span class="ja">動画を作る</span></h3>
+          <p class="en">Each video is 50 to 60 seconds, vertical 1080×1920. We work through the topic, the script, the visuals and the narration in that order.</p>
+          <p class="ja">1 本 50〜60 秒、縦 1080×1920 の動画です。ネタ、台本、映像、ナレーションの順に作ります。</p>
+        </li>
+        <li class="person">
+          <h3><span class="en">Check it three times</span><span class="ja">途中で 3 回確かめる</span><span class="who"><span class="en">people</span><span class="ja">人が見る</span></span></h3>
+          <p class="en">The team reviews and approves the topic, the script and the finished video. Nothing moves on without an approval on record.</p>
+          <p class="ja">ネタ、台本、完成した動画の 3 か所で、チームが見て承認します。承認の記録が無いと次に進めません。</p>
+        </li>
+        <li class="person">
+          <h3><span class="en">Approve it in Discord</span><span class="ja">Discord で投稿を承認する</span><span class="who"><span class="en">people</span><span class="ja">人が見る</span></span></h3>
+          <p class="en">The finished video is posted to our Discord with a preview. It waits until the set number of team members react with ✅.</p>
+          <p class="ja">完成した動画はプレビュー付きで Discord に流れます。決めた人数が ✅ を付けるまで、そこで止まります。</p>
+        </li>
+        <li>
+          <h3><span class="en">Send it to the TikTok inbox</span><span class="ja">TikTok の受信箱に送る</span></h3>
+          <p class="en">A Cloudflare Worker checks for approvals every minute and uploads approved videos to that channel's TikTok inbox
+            with the Content Posting API (upload, scope <code>video.upload</code>).</p>
+          <p class="ja">Cloudflare の Worker が 1 分ごとに承認を確かめ、承認された動画を Content Posting API のアップロード（<code>video.upload</code>）で、
+            そのチャンネルの TikTok の受信箱に送ります。</p>
+        </li>
+        <li class="person">
+          <h3><span class="en">The owner posts it</span><span class="ja">持ち主が投稿する</span><span class="who"><span class="en">people</span><span class="ja">人が見る</span></span></h3>
+          <p class="en">The account owner opens the notification in the TikTok app, sets the caption, privacy and comment settings, and posts. If they don't, nothing is published.</p>
+          <p class="ja">持ち主が TikTok アプリの通知を開き、説明文・公開範囲・コメントの設定を決めて投稿します。投稿しなければ、公開されません。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
 
-  <section class="ja" lang="ja">
-    <h2>日本語</h2>
-    <p>dopa-shorts は、dopa-shorts プロジェクトが作った縦型の短い動画（漢字クイズ、地図の雑学など）を、
-      プロジェクトが運営する TikTok のアカウントに下書きとして送るための道具です。</p>
-    <p>アカウントの持ち主が TikTok のログイン（Login Kit）で許可すると、承認済みの動画を TikTok の受信箱に送ります。
-      投稿するかどうかは、持ち主が TikTok のアプリで決めます。dopa-shorts が自動で公開することはありません。</p>
+  <section class="part" id="data">
+    <div class="wrap">
+      <h2><span class="en">What we receive from TikTok</span><span class="ja">TikTok から受け取る情報</span></h2>
+      <p class="en">A channel connects its TikTok account with TikTok Login Kit and grants one permission, <code>video.upload</code>.</p>
+      <p class="ja">チャンネルは TikTok のログイン（Login Kit）でアカウントをつなぎ、<code>video.upload</code> の許可を 1 つだけ与えます。</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th><span class="en">What</span><span class="ja">受け取るもの</span></th><th><span class="en">Used for</span><span class="ja">使い道</span></th></tr></thead>
+          <tbody>
+            <tr><td><code>open_id</code></td><td><span class="en">Telling the connected accounts apart</span><span class="ja">つながっているアカウントを区別する</span></td></tr>
+            <tr><td><span class="en">Access and refresh tokens</span><span class="ja">アクセストークン、リフレッシュトークン</span></td><td><span class="en">Uploading drafts and keeping the connection</span><span class="ja">下書きを送る、接続を保つ</span></td></tr>
+            <tr><td><span class="en">Upload status</span><span class="ja">送った動画の処理状況</span></td><td><span class="en">Knowing whether a draft arrived, and retrying if not</span><span class="ja">届いたかを確かめ、失敗したらやり直す</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="en">We do not receive your password, followers, viewers, comments, messages or anyone else's videos.
+        Tokens are kept in private storage on Cloudflare. Details are in the <a href="privacy.html">Privacy Policy</a>.</p>
+      <p class="ja">パスワード、フォロワー、視聴者、コメント、メッセージ、ほかの人の動画は受け取りません。
+        トークンは Cloudflare の非公開の場所に置きます。詳しくは<a href="privacy.html">プライバシーポリシー</a>に書いています。</p>
+    </div>
+  </section>
+
+  <section class="part" id="questions">
+    <div class="wrap"><div class="faq">
+      <h2><span class="en">Questions</span><span class="ja">質問</span></h2>
+      <h3><span class="en">Who can connect an account?</span><span class="ja">誰がアカウントをつなげますか</span></h3>
+      <p class="en">The owners of the channels run by the dopa-shorts project, for the accounts they own or manage.</p>
+      <p class="ja">dopa-shorts プロジェクトのチャンネルの持ち主が、自分の持つ、または管理を任されたアカウントだけをつなぎます。</p>
+      <h3><span class="en">How do I disconnect?</span><span class="ja">接続をやめるには</span></h3>
+      <p class="en">Remove dopa-shorts from the connected apps in your TikTok settings. To have stored data deleted, email us; we delete it within 30 days.</p>
+      <p class="ja">TikTok の設定で、つながっているアプリから dopa-shorts を外してください。保存したデータを消してほしいときはメールをください。30 日以内に消します。</p>
+      <h3><span class="en">Is dopa-shorts made by TikTok?</span><span class="ja">TikTok が作ったものですか</span></h3>
+      <p class="en">No. It is our own tool and uses TikTok's public API.</p>
+      <p class="ja">いいえ。私たちが作った道具で、TikTok が公開している API を使っています。</p>
+    </div></div>
+  </section>
+
+  <section class="part" id="contact">
+    <div class="wrap">
+      <h2><span class="en">Contact</span><span class="ja">連絡先</span></h2>
+      <p><a href="mailto:akkyeeeee@gmail.com">akkyeeeee@gmail.com</a>
+        <span class="note"><span class="en">(questions and deletion requests)</span><span class="ja">（質問、データの削除の依頼）</span></span></p>
+    </div>
   </section>
 </main>
-<footer>
-  <a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a> · © 2026 dopa-shorts
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a href="./"><span class="en">Home</span><span class="ja">トップ</span></a>
+    <a href="terms.html"><span class="en">Terms of Service</span><span class="ja">利用規約</span></a>
+    <a href="privacy.html"><span class="en">Privacy Policy</span><span class="ja">プライバシーポリシー</span></a>
+    <span class="small">© <span data-year>2026</span> dopa-shorts. <span class="en">TikTok is a trademark of ByteDance Ltd. dopa-shorts is not affiliated with TikTok.</span><span class="ja">TikTok は ByteDance Ltd. の商標です。dopa-shorts は TikTok と提携していません。</span></span>
+  </div>
 </footer>
 </body>
 </html>
